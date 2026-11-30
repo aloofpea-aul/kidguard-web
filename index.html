@@ -762,7 +762,7 @@ body.fmlock{overflow:hidden}
       <div class="glass rise" style="padding:4px 16px" data-sub="fweb">
         <div class="trow"><div class="e">🌐</div><div class="t"><b>เว็บไม่นับเวลา</b><span class="mut">เปิดในเบราว์เซอร์ได้แม้เวลาเล่นหมด · ไม่หักเวลา · เวลานอน/เวลาเรียนยังล็อก</span></div></div>
         <div id="rFwList" style="display:flex;flex-direction:column;gap:8px;padding:0 0 10px"></div>
-        <div style="display:flex;gap:8px;padding:0 0 10px"><input id="rFwIn" placeholder="เช่น aloofpea-aul.github.io/english-step" style="flex:1;min-width:0;height:48px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit"><button class="ghost" style="flex:0 0 auto;padding:0 16px" onclick="fwAdd($('rFwIn').value)">เพิ่ม</button></div>
+        <div style="display:flex;gap:8px;padding:0 0 10px"><input id="rFwIn" placeholder="เช่น aloofapps.github.io" style="flex:1;min-width:0;height:48px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit"><button class="ghost" style="flex:0 0 auto;padding:0 16px" onclick="fwAdd($('rFwIn').value)">เพิ่ม</button></div>
         <div id="rFwQuick" style="padding:0 0 10px"></div>
         <div class="note" id="rFwNote" style="margin:0 0 12px"></div>
       </div>
@@ -2414,14 +2414,14 @@ function locfWarn(el){
   else if(d.locState==='noperm') toast('⚠️ เครื่องลูกยังไม่ได้อนุญาตตำแหน่ง บันทึกแล้วจะล็อกจนกว่าลูกกดอนุญาต');
   else if(d.locState==='off') toast('⚠️ ตอนนี้เครื่องลูกปิดตำแหน่งอยู่ บันทึกแล้วจะล็อกทันที');
 }
-var FW=[], FW_ES='aloofpea-aul.github.io/english-step';
-function fwName(u){ return /english-step/.test(u)?'English Step':u.replace(/^https?:\/\//,'').split('/')[0]; }
+var FW=[], FW_ES='aloofapps.github.io';
+function fwName(u){ return /^aloofapps\.github\.io/.test(u)?'Aloof Apps (English Step · Math Quest)':/english-step/.test(u)?'English Step (ที่อยู่เดิม)':u.replace(/^https?:\/\//,'').split('/')[0]; }
 function fwNorm(u){ return String(u||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/+$/,''); }
 function fwAdd(u){ u=fwNorm(u); if(!u||!/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/.*)?$/.test(u)){ toast('ใส่ที่อยู่เว็บ เช่น aloofpea-aul.github.io/english-step'); return; } if(FW.indexOf(u)<0) FW.push(u); $('rFwIn').value=''; fwDraw(); ruMenusDraw(); }
 function fwDel(i){ FW.splice(i,1); fwDraw(); ruMenusDraw(); }
 function fwDraw(){
   $('rFwList').innerHTML=FW.length?FW.map(function(u,i){ return '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(14,165,233,.12)"><div style="flex:1;min-width:0"><b>'+esc(fwName(u))+'</b><div class="mut" style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(u)+'</div></div><button class="ghost" style="height:36px;padding:0 12px" onclick="fwDel('+i+')">ลบ</button></div>'; }).join(''):'<div class="mut" style="font-size:13px">ยังไม่มีเว็บในรายการ</div>';
-  $('rFwQuick').innerHTML=FW.indexOf(FW_ES)<0?'<button class="ghost" style="width:100%;height:auto;padding:10px" onclick="fwAdd(FW_ES)">＋ เพิ่ม English Step (แอปสอนภาษา)</button>':'';
+  $('rFwQuick').innerHTML=FW.indexOf(FW_ES)<0?'<button class="ghost" style="width:100%;height:auto;padding:10px" onclick="fwAdd(FW_ES)">＋ เพิ่ม Aloof Apps (English Step · Math Quest)</button>':'';
   var d=dev(), old=d&&vnum(d.appVersion||'0')<vnum('1.29');
   $('rFwNote').innerHTML=(old?'⚠️ ต้องอัปเดตแอปลูกเป็น v1.29 ก่อน<br>':'')+'ต้องเปิด "การช่วยเหลือพิเศษ" ของ KidGuard ไว้ (ใช้อ่านที่อยู่เว็บ) · ตอนเวลาหมด หน้าล็อกมีปุ่มลัดเปิดเว็บนี้';
 }
