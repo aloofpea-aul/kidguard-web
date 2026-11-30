@@ -875,7 +875,7 @@ body.fmlock{overflow:hidden}
 <div class="dlg" id="dlg" role="alertdialog"><div class="e" id="dE">🔒</div><h3 id="dT"></h3><p id="dP" style="white-space:pre-line"></p><div class="dch hidden" id="dCh"></div><div class="two" id="dTwo"><button class="bno" onclick="dlgAns(false)">ยกเลิก</button><button class="bok" id="dOk" onclick="dlgAns(true)">ตกลง</button></div></div>
 
 <script>
-var WEB_VER = '1.38', WEB_DATE = '28 พ.ย. 2569', LATEST_APP = '1.29';
+var WEB_VER = '1.38', WEB_DATE = '28 พ.ย. 2569', LATEST_APP = '1.30';
 var CHANGES = [
   ['1.38','28 พ.ย. 2569','🌐 เว็บไม่นับเวลา: ตั้งเว็บ เช่น English Step ให้เปิดได้แม้เวลาเล่นหมดและไม่หักเวลา (เวลานอน/เรียนยังล็อก) · แอปลูก v1.29'],
   ['1.37','27 พ.ย. 2569','⏰ แอปลูก v1.28: แก้เวลาเล่นถูกนับตอนนอน (แอปค้างบนจอตอนจอดับ/ปิดฝาพับ/เครื่องดับแล้วเปิดใหม่)'],
@@ -2423,7 +2423,7 @@ function fwDraw(){
   $('rFwList').innerHTML=FW.length?FW.map(function(u,i){ return '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(14,165,233,.12)"><div style="flex:1;min-width:0"><b>'+esc(fwName(u))+'</b><div class="mut" style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(u)+'</div></div><button class="ghost" style="height:36px;padding:0 12px" onclick="fwDel('+i+')">ลบ</button></div>'; }).join(''):'<div class="mut" style="font-size:13px">ยังไม่มีเว็บในรายการ</div>';
   $('rFwQuick').innerHTML=FW.indexOf(FW_ES)<0?'<button class="ghost" style="width:100%;height:auto;padding:10px" onclick="fwAdd(FW_ES)">＋ เพิ่ม Aloof Apps (English Step · Math Quest)</button>':'';
   var d=dev(), old=d&&vnum(d.appVersion||'0')<vnum('1.29');
-  $('rFwNote').innerHTML=(old?'⚠️ ต้องอัปเดตแอปลูกเป็น v1.29 ก่อน<br>':'')+'ต้องเปิด "การช่วยเหลือพิเศษ" ของ KidGuard ไว้ (ใช้อ่านที่อยู่เว็บ) · ตอนเวลาหมด หน้าล็อกมีปุ่มลัดเปิดเว็บนี้';
+  $('rFwNote').innerHTML=(old?'⚠️ ต้องอัปเดตแอปลูกเป็น v1.30 ก่อน<br>':'')+'ต้องเปิด "การช่วยเหลือพิเศษ" ของ KidGuard ไว้ (ใช้อ่านที่อยู่เว็บ) · ตอนเวลาหมด หน้าล็อกมีปุ่มลัดเปิดเว็บนี้';
 }
 var HW={days:0,all:false}, HW_D=['อา','จ','อ','พ','พฤ','ศ','ส'];
 function hwDraw(){
